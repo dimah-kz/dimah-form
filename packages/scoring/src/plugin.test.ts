@@ -52,6 +52,32 @@ describe("scoringPlugin", () => {
     ).not.toThrow();
   });
 
+  it("rejects an unknown key inside meta.scoring at init", () => {
+    expect(() =>
+      dimahForm({
+        database: memoryAdapter(),
+        plugins: [scoringPlugin()],
+        forms: {
+          quiz: defineForm({
+            title: "Quiz",
+            meta: {
+              locale: "fa",
+              scoring: { variables: [{ id: "gad7" }], extra: true },
+            },
+            fields: [
+              {
+                id: "q1",
+                type: "select",
+                options: [{ value: "0", meta: { scoring: { points: 0 } } }],
+                meta: { scoring: { variable: "gad7" } },
+              },
+            ],
+          }),
+        },
+      }),
+    ).toThrow(/Invalid form "quiz"/);
+  });
+
   it("rejects invalid meta.scoring at init", () => {
     expect(() =>
       dimahForm({

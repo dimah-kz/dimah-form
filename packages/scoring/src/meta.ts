@@ -38,7 +38,7 @@ const finiteNumber = z.number().check((ctx) => {
 });
 
 export const scoringVariableSchema = z
-  .object({
+  .strictObject({
     id: fieldIdSchema,
     label: z.string().optional(),
     min: finiteNumber.optional(),
@@ -72,7 +72,7 @@ export type ScoringVariable = {
   missing?: ScoringMissing;
 };
 
-export const scoringBandSchema = z.object({
+export const scoringBandSchema = z.strictObject({
   variable: fieldIdSchema,
   from: finiteNumber.optional(),
   to: finiteNumber.optional(),
@@ -91,7 +91,7 @@ export type ScoringBand = {
 };
 
 /** Closed formula AST — never a JS string. Likert sums are the main path. */
-export const scoringFormulaSchema = z.object({
+export const scoringFormulaSchema = z.strictObject({
   id: fieldIdSchema,
   label: z.string().optional(),
   op: z.literal("sum"),
@@ -109,13 +109,16 @@ export type ScoringFormula = {
   vars: string[];
 };
 
-export const scoringFormMetaSchema = z.object({
+export const scoringFormMetaSchema = z.strictObject({
   variables: z.array(scoringVariableSchema).min(1),
   bands: z.array(scoringBandSchema).optional(),
   formulas: z.array(scoringFormulaSchema).optional(),
 });
 
-/** `meta.scoring` on the form. */
+/**
+ * `meta.scoring` on the form. Unknown keys are rejected — the namespace is
+ * closed. Keys outside `meta.scoring` stay opaque.
+ */
 export type ScoringFormMeta = {
   /** Every declared variable must be mapped by a field. */
   variables: ScoringVariable[];
@@ -123,7 +126,7 @@ export type ScoringFormMeta = {
   formulas?: ScoringFormula[];
 };
 
-export const scoringFieldMetaSchema = z.object({
+export const scoringFieldMetaSchema = z.strictObject({
   variable: fieldIdSchema,
   reverse: z.boolean().optional(),
 });
@@ -141,7 +144,7 @@ export type ScoringFieldMeta = {
   reverse?: boolean;
 };
 
-export const scoringAddSchema = z.object({
+export const scoringAddSchema = z.strictObject({
   variable: fieldIdSchema,
   points: finiteNumber,
 });
@@ -157,7 +160,7 @@ export type ScoringAdd = {
  * for adding that number to `field.meta.scoring.variable`.
  */
 export const scoringOptionMetaSchema = z
-  .object({
+  .strictObject({
     points: finiteNumber.optional(),
     add: z.array(scoringAddSchema).min(1).optional(),
   })
@@ -335,7 +338,14 @@ function readBand(row: unknown): ScoringBand | undefined {
 }
 
 function readFormula(row: unknown): ScoringFormula | undefined {
-  const parsed = scoringFormulaSchema.safeParse(row);
+  const record = asRecord(row);
+  if (!record) return;
+  const parsed = scoringFormulaSchema.safeParse({
+    id: record.id,
+    op: record.op,
+    vars: record.vars,
+    ...(typeof record.label === "string" ? { label: record.label } : {}),
+  });
   if (!parsed.success) return;
   const seen = new Set<string>();
   for (const id of parsed.data.vars) {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { readScoringFieldMeta, readScoringFormMeta } from "./meta";
+import {
+  readScoringFieldMeta,
+  readScoringFormMeta,
+  scoringFieldMetaSchema,
+  scoringFormMetaSchema,
+  scoringOptionMetaSchema,
+} from "./meta";
 import { tryScoreResponse } from "./score";
 
 describe("readScoringFormMeta", () => {
@@ -14,7 +20,7 @@ describe("readScoringFormMeta", () => {
         bands: [{ variable: "gad7", label: "Low", from: 0 }],
         formulas: [
           { id: "total", op: "sum", vars: ["gad7", "gad7"] },
-          { id: "sum", op: "sum", vars: ["gad7"] },
+          { id: "sum", op: "sum", vars: ["gad7"], note: "kept" },
         ],
       },
     });
@@ -36,6 +42,23 @@ describe("readScoringFieldMeta", () => {
     expect(
       readScoringFieldMeta({ scoring: { variable: "gad7", reverse: true } }),
     ).toEqual({ variable: "gad7", reverse: true });
+  });
+});
+
+describe("scoring meta schemas", () => {
+  it("rejects an unknown key inside meta.scoring", () => {
+    expect(
+      scoringFormMetaSchema.safeParse({
+        variables: [{ id: "gad7", lable: "GAD" }],
+      }).success,
+    ).toBe(false);
+    expect(
+      scoringFieldMetaSchema.safeParse({ variable: "gad7", widget: "radio" })
+        .success,
+    ).toBe(false);
+    expect(
+      scoringOptionMetaSchema.safeParse({ points: 1, note: "x" }).success,
+    ).toBe(false);
   });
 });
 

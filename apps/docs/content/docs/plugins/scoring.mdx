@@ -52,7 +52,9 @@ readers without loading the server plugin.
 ## Author a score
 
 There is no `likert` field type. Use `select`, `multiSelect`, `number`, or
-`boolean`, then configure scoring in `meta.scoring`.
+`boolean`, then configure scoring in `meta.scoring`. That object is closed:
+unknown keys are rejected when the form is saved or loaded. Other `meta`
+keys (`locale`, `placeholder`, …) stay yours.
 
 ```ts title="lib/forms/gad7.ts"
 import { defineScoredForm } from "@/lib/form-plugins";
