@@ -13,9 +13,10 @@ concurrency:
 permissions:
   contents: read
 
-# Remote cache needs a Vercel `TURBO_TOKEN` Actions secret. Until one is set,
-# jobs share a local .turbo cache via actions/cache.
+# Vercel Remote Cache: repo secret TURBO_TOKEN and variable TURBO_TEAM.
+# Without them, jobs share a local .turbo cache via actions/cache.
 env:
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
   TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 
 jobs:
