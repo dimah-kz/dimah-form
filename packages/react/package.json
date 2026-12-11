@@ -1,6 +1,6 @@
 {
   "name": "@dimah-form/react",
-  "version": "0.6.1",
+  "version": "1.0.0",
   "description": "Headless React client for dimah-form — typed fill-session hooks",
   "keywords": [
     "form",
