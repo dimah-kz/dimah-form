@@ -1,43 +1,43 @@
 core:changelogs:
-  - content: "---\npackages:\n  group:dimah-form:\n    type: patch\n---\n\n### Clarify public types\n\nExported types spell out the shapes consumers already use, including `FieldShowWhenCompare`, `ResponseStatus`, and `DimahFormGuardContext`.\n"
-    filename: 2026-09-24-public-types.md
+  - content: "---\npackages:\n  group:dimah-form:\n    type: major\n---\n\n### Reject unknown keys inside `meta.scoring`\n\n`meta.scoring` on the form, field, and option is a closed object. A key the scoring schemas do not declare (`lable`, `extra`, …) fails `dimahForm()` init, `saveForm`, and live form reads. Keys beside `scoring` (`locale`, `placeholder`) are unchanged. `readScoringFormMeta` / `readScoringFieldMeta` still ignore unknown keys on historical snapshots.\n"
+    filename: 2026-09-25-scoring-strict-meta.md
     v: 0.0.0
 core:packages:
   - changelogIds:
-      - 2026-09-24-public-types.md
+      - 2026-09-25-scoring-strict-meta.md
     id: npm:@dimah-form/docs
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
+      - 2026-09-25-scoring-strict-meta.md
     id: npm:@dimah-form/core
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
+      - 2026-09-25-scoring-strict-meta.md
     id: npm:@dimah-form/dataset
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
+      - 2026-09-25-scoring-strict-meta.md
     id: npm:@dimah-form/db
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
+      - 2026-09-25-scoring-strict-meta.md
     id: npm:@dimah-form/insights
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
+      - 2026-09-25-scoring-strict-meta.md
     id: npm:@dimah-form/react
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
+      - 2026-09-25-scoring-strict-meta.md
     id: npm:@dimah-form/scoring
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
-    id: npm:@dimah-form/ui
+      - 2026-09-25-scoring-strict-meta.md
+    id: npm:@dimah-form/server
     updated: true
   - changelogIds:
-      - 2026-09-24-public-types.md
-    id: npm:@dimah-form/server
+      - 2026-09-25-scoring-strict-meta.md
+    id: npm:@dimah-form/ui
     updated: true
 npm:packages:
   - id: npm:@dimah-form/docs
@@ -47,5 +47,5 @@ npm:packages:
   - id: npm:@dimah-form/insights
   - id: npm:@dimah-form/react
   - id: npm:@dimah-form/scoring
-  - id: npm:@dimah-form/ui
   - id: npm:@dimah-form/server
+  - id: npm:@dimah-form/ui
